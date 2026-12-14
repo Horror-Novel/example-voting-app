@@ -2,6 +2,27 @@
 
 A simple distributed application running across multiple Docker containers.
 
+## Pull-request check for the vote image
+
+**Vote image serves GET /** builds the final stage of `vote/Dockerfile` with
+`vote/` as its context. It starts that image, publishes port 80 to an available
+loopback port, and retries `GET /` for 30 seconds with a two-second limit per
+request. Only HTTP 200 passes. On failure the check prints the container state
+and recent logs before removing the container. A passing run verifies that the
+root page is served. Vote submission and the Redis-backed flow are outside its scope.
+
+To rerun locally from this checkout, use Bash, curl, and Docker with a Linux
+container engine. To rerun on GitHub, use **Re-run jobs** on the Actions run.
+
+```bash
+bash scripts/vote-smoke.sh
+```
+
+The baseline is `63e9150ca17af4ed05880d4245e486481f73fcb4`. The
+`assessment-ci-submission` tag identifies the final PR head. The run records
+both the PR head and the checked-out merge commit, along with the Git, Docker,
+Bash, and curl versions on `ubuntu-24.04`. Checkout is pinned to v6.0.3.
+
 ## Getting started
 
 Download [Docker Desktop](https://www.docker.com/products/docker-desktop) for Mac or Windows. [Docker Compose](https://docs.docker.com/compose) will be automatically installed. On Linux, make sure you have the latest version of [Compose](https://docs.docker.com/compose/install/).

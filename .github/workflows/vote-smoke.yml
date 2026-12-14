@@ -1,0 +1,31 @@
+name: Vote image smoke test
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  vote-smoke:
+    name: Vote image serves GET /
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Record commit and tool versions
+        env:
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          printf 'PR head: %s\n' "$PR_HEAD_SHA"
+          printf 'Checked-out commit: %s\n' "$(git rev-parse HEAD)"
+          git --version
+          docker version --format 'Docker client {{.Client.Version}}, server {{.Server.Version}}'
+          bash --version
+          curl --version
+
+      - name: Build and smoke-test the vote image
+        run: bash scripts/vote-smoke.sh
