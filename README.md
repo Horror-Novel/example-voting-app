@@ -19,9 +19,14 @@ bash scripts/vote-smoke.sh
 ```
 
 The baseline is `63e9150ca17af4ed05880d4245e486481f73fcb4`. The
-`assessment-ci-submission` tag identifies the final PR head. The run records
-both the PR head and the checked-out merge commit, along with the Git, Docker,
-Bash, and curl versions on `ubuntu-24.04`. Checkout is pinned to v6.0.3.
+[`assessment-ci-submission` tag](https://github.com/Horror-Novel/example-voting-app/tree/assessment-ci-submission)
+identifies the final PR head. The hosted check used `ubuntu-24.04`, checkout
+v6.0.3, Git 2.56.1, Docker client and server 28.0.4, Bash 5.2.21, and curl
+8.5.0. Each run logs its exact tool versions, PR head, and checked-out merge
+commit. [Pull request and checks](https://github.com/Horror-Novel/example-voting-app/pull/1/checks).
+
+A local run returned HTTP 200. A disposable copy that returned HTTP 503
+failed as expected, printed the container logs, and removed the test container.
 
 ## Getting started
 
